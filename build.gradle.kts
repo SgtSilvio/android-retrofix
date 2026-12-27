@@ -13,6 +13,7 @@ plugins {
 group = "com.github.sgtsilvio.gradle"
 
 metadata {
+    moduleName = "$group.android.retrofix"
     readableName = "Android RetroFix"
     description = "Backports Java 8 APIs (java.util.Optional, java.util.function, java.util.stream, " +
             "java.util.concurrent.CompletableFuture, java.time) to Android below API 24 (Android 7.0 Nougat)"
@@ -32,6 +33,7 @@ metadata {
 
 kotlin {
     jvmToolchain(25)
+    compilerOptions.moduleName = metadata.moduleName
 }
 
 tasks.compileKotlin {
@@ -62,7 +64,7 @@ gradlePlugin {
     plugins {
         create("androidRetrofix") {
             id = "$group.android-retrofix"
-            implementationClass = "$group.android.retrofix.RetroFixPlugin"
+            implementationClass = "${metadata.moduleName.get()}.RetroFixPlugin"
             tags = listOf("android", "retrofit", "backport")
             compatibility {
                 features {
