@@ -33,7 +33,6 @@ metadata {
 
 kotlin {
     jvmToolchain(25)
-    compilerOptions.moduleName = metadata.moduleName
 }
 
 tasks.compileKotlin {
